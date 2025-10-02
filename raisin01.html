@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Raisin Bank - Presentación</title>
+<style>
+  :root {
+    --color-white: rgba(255, 255, 255, 1);
+    --color-blue-light: #3b82f6;
+    --color-blue-dark: #1e40af;
+    --color-gray-light: #f3f4f6;
+    --color-gray-dark: #374151;
+    --color-teal: #21808d;
+    --color-background: #fcfcf9;
+    --color-text: #13423b;
+  }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--color-background);
+    color: var(--color-text);
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+  }
+  .presentation-container {
+    max-width: 900px;
+    margin: 2rem auto;
+    background: var(--color-white);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    padding: 2rem;
+    position: relative;
+  }
+  .slide {
+    display: none;
+    animation: fadeIn 0.6s ease forwards;
+  }
+  .slide.active {
+    display: block;
+  }
+  h1, h2, h3 {
+    font-weight: 700;
+    margin: 0.5rem 0 1rem 0;
+  }
+  h1 {
+    font-size: 2.2rem;
+    color: var(--color-blue-dark);
+  }
+  h2 {
+    font-size: 1.5rem;
+    color: var(--color-teal);
+  }
+  h3 {
+    font-size: 1.2rem;
+    color: var(--color-blue-light);
+  }
+  p {
+    font-size: 1rem;
+    line-height: 1.5;
+    margin-bottom: 1rem;
+  }
+  ul {
+    list-style-type: disc;
+    padding-left: 1.5rem;
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+  }
+  .progress-bar {
+    height: 8px;
+    background: var(--color-gray-light);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 1rem;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--color-blue-light);
+    transition: width 0.3s ease;
+  }
+  .slide-counter {
+    text-align: center;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: var(--color-gray-dark);
+  }
+  .nav-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 1rem;
+  }
+  button {
+    background: var(--color-blue-light);
+    border: none;
+    color: var(--color-white);
+    font-weight: 700;
+    padding: 0.6rem 1.2rem;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background 0.3s ease;
+  }
+  button:disabled {
+    background: var(--color-gray-light);
+    cursor: not-allowed;
+  }
+  button:hover:not(:disabled) {
+    background: var(--color-blue-dark);
+  }
+  .icon {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+    color: var(--color-teal);
+  }
+  @keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+  }
+  .highlight-stats {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 1rem;
+  }
+  .stat {
+    text-align: center;
+  }
+  .stat-value {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--color-blue-dark);
+  }
+  .stat-label {
+    font-size: 1rem;
+    color: var(--color-gray-dark);
+  }
+</style>
+</head>
+<body>
+<div class="presentation-container">
+
+  <div class="progress-bar">
+    <div id="progressFill" class="progress-fill"></div>
+  </div>
+
+  <div class="slide-counter">Slide <span id="currentSlide">1</span> / 9</div>
+
+  <!-- Slide 1 -->
+  <div class="slide active" data-slide="1">
+    <div class="icon">🏦</div>
+    <h1>Raisin Bank</h1>
+    <h2>Plataforma Europea de Ahorro</h2>
+    <p>Tu puerta de acceso a más de 400 bancos europeos</p>
+    <div class="highlight-stats">
+      <div class="stat">
+        <div class="stat-value">400+</div>
+        <div class="stat-label">Bancos Europeos</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">30+</div>
+        <div class="stat-label">Países</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">100%</div>
+        <div class="stat-label">Online</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 2 -->
+  <div class="slide" data-slide="2">
+    <h2>¿Qué es Raisin?</h2>
+    <p>Raisin es una fintech alemana que funciona como plataforma europea de ahorro, permitiendo contratar depósitos y cuentas remuneradas de más de 30 países europeos.</p>
+    <p>Fundada en Berlín en 2012, Raisin opera su propio banco, Raisin Bank AG, regulado en Alemania y supervisado en España para sus clientes.</p>
+  </div>
+
+  <!-- Slide 3 -->
+  <div class="slide" data-slide="3">
+    <h2>Historia y Regulación</h2>
+    <ul>
+      <li>Fundada en 2012 en Berlín.</li>
+      <li>Opera Raisin Bank AG, banco regulado en Alemania y supervisado en España.</li>
+      <li>Adquirió banco original de 1973 y lo renombró Raisin Bank en 2019.</li>
+    </ul>
+  </div>
+
+  <!-- Slide 4 -->
+  <div class="slide" data-slide="4">
+    <h2>Productos y Servicios</h2>
+    <ul>
+      <li>Depósitos y cuentas remuneradas en más de 400 bancos europeos.</li>
+      <li>Acceso totalmente online sin necesidad de cambiar de banco.</li>
+      <li>Fondos garantizados hasta 100.000 € por persona y banco.</li>
+    </ul>
+  </div>
+
+  <!-- Slide 5 -->
+  <div class="slide" data-slide="5">
+    <h2>Cómo abrir una Cuenta Raisin</h2>
+    <ol>
+      <li>Regístrate en www.raisin.es con tus datos personales.</li>
+      <li>Verifica identidad con documento y, en algunos casos, vídeo-selfie.</li>
+      <li>Proporciona IBAN de cuenta española a tu nombre.</li>
+      <li>Espera validación (1-2 días laborables).</li>
+      <li>Transfiere fondos y gestiona productos online.</li>
+    </ol>
+  </div>
+
+  <!-- Slide 6 -->
+  <div class="slide" data-slide="6">
+    <h2>Comisiones y Condiciones</h2>
+    <ul>
+      <li>Sin comisiones de apertura, mantenimiento ni cancelación.</li>
+      <li>Sin costes por transferencias internas.</li>
+      <li>Importes mínimos desde 1 € y plazos de 3 meses a 10 años.</li>
+      <li>Cuenta Bienvenida: 3,33% TAE durante 3 meses con hasta 60.000 €.</li>
+    </ul>
+  </div>
+
+  <!-- Slide 7 -->
+  <div class="slide" data-slide="7">
+    <h2>Opiniones Clientes 2025</h2>
+    <ul>
+      <li>Valoración media 4,2/5 en Trustpilot.</li>
+      <li>Destacan facilidad de uso, rentabilidad y seguridad.</li>
+      <li>Sin comisiones y retiros rápidos.</li>
+      <li>Mejoras en atención al cliente y procesos de verificación.</li>
+    </ul>
+  </div>
+
+  <!-- Slide 8 -->
+  <div class="slide" data-slide="8">
+    <h2>Características Destacadas</h2>
+    <ul>
+      <li>Operación 100% online.</li>
+      <li>No es necesario cambiar de banco.</li>
+      <li>Tipos de interés superiores a bancos tradicionales.</li>
+      <li>Diversificación del ahorro por Europa.</li>
+      <li>Fondos garantizados y supervisados.</li>
+    </ul>
+  </div>
+
+  <!-- Slide 9 -->
+  <div class="slide" data-slide="9">
+    <h2>Resumen</h2>
+    <p>Raisin Bank ofrece una plataforma segura y moderna para acceder a productos de ahorro europeos con excelentes condiciones, sin comisiones y con un proceso totalmente digital.</p>
+    <p>Ideal para quienes buscan diversificar su ahorro y obtener mejores rentabilidades sin complicaciones.</p>
+  </div>
+
+  <div class="nav-buttons">
+    <button id="prevBtn" disabled>Anterior</button>
+    <button id="nextBtn">Siguiente</button>
+  </div>
+
+</div>
+
+<script>
+  (function() {
+    const slides = document.querySelectorAll('.slide');
+    const totalSlides = slides.length;
+    let currentSlide = 1;
+
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const progressFill = document.getElementById('progressFill');
+    const currentSlideSpan = document.getElementById('currentSlide');
+
+    function showSlide(n) {
+      if (n < 1) n = 1;
+      if (n > totalSlides) n = totalSlides;
+      slides.forEach((slide) => slide.classList.remove('active'));
+      slides[n-1].classList.add('active');
+      currentSlide = n;
+      currentSlideSpan.textContent = currentSlide;
+      updateButtons();
+      updateProgress();
+    }
+
+    function updateButtons() {
+      prevBtn.disabled = currentSlide === 1;
+      nextBtn.disabled = currentSlide === totalSlides;
+    }
+
+    function updateProgress() {
+      const progressPercent = ((currentSlide - 1) / (totalSlides - 1)) * 100;
+      progressFill.style.width = progressPercent + '%';
+    }
+
+    prevBtn.addEventListener('click', () => {
+      showSlide(currentSlide - 1);
+    });
+
+    nextBtn.addEventListener('click', () => {
+      showSlide(currentSlide + 1);
+    });
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') {
+        showSlide(currentSlide + 1);
+      } else if (e.key === 'ArrowLeft') {
+        showSlide(currentSlide - 1);
+      }
+    });
+
+    showSlide(currentSlide);
+  })();
+</script>
+
+</body>
+</html>
