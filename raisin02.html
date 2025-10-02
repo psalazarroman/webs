@@ -1,0 +1,2340 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raisin Bank - Presentación</title>
+    
+    <style>
+        :root {
+  /* Primitive Color Tokens */
+  --color-white: rgba(255, 255, 255, 1);
+  --color-black: rgba(0, 0, 0, 1);
+  --color-cream-50: rgba(252, 252, 249, 1);
+  --color-cream-100: rgba(255, 255, 253, 1);
+  --color-gray-200: rgba(245, 245, 245, 1);
+  --color-gray-300: rgba(167, 169, 169, 1);
+  --color-gray-400: rgba(119, 124, 124, 1);
+  --color-slate-500: rgba(98, 108, 113, 1);
+  --color-brown-600: rgba(94, 82, 64, 1);
+  --color-charcoal-700: rgba(31, 33, 33, 1);
+  --color-charcoal-800: rgba(38, 40, 40, 1);
+  --color-slate-900: rgba(19, 52, 59, 1);
+  --color-teal-300: rgba(50, 184, 198, 1);
+  --color-teal-400: rgba(45, 166, 178, 1);
+  --color-teal-500: rgba(33, 128, 141, 1);
+  --color-teal-600: rgba(29, 116, 128, 1);
+  --color-teal-700: rgba(26, 104, 115, 1);
+  --color-teal-800: rgba(41, 150, 161, 1);
+  --color-red-400: rgba(255, 84, 89, 1);
+  --color-red-500: rgba(192, 21, 47, 1);
+  --color-orange-400: rgba(230, 129, 97, 1);
+  --color-orange-500: rgba(168, 75, 47, 1);
+
+  /* RGB versions for opacity control */
+  --color-brown-600-rgb: 94, 82, 64;
+  --color-teal-500-rgb: 33, 128, 141;
+  --color-slate-900-rgb: 19, 52, 59;
+  --color-slate-500-rgb: 98, 108, 113;
+  --color-red-500-rgb: 192, 21, 47;
+  --color-red-400-rgb: 255, 84, 89;
+  --color-orange-500-rgb: 168, 75, 47;
+  --color-orange-400-rgb: 230, 129, 97;
+
+  /* Background color tokens (Light Mode) */
+  --color-bg-1: rgba(59, 130, 246, 0.08); /* Light blue */
+  --color-bg-2: rgba(245, 158, 11, 0.08); /* Light yellow */
+  --color-bg-3: rgba(34, 197, 94, 0.08); /* Light green */
+  --color-bg-4: rgba(239, 68, 68, 0.08); /* Light red */
+  --color-bg-5: rgba(147, 51, 234, 0.08); /* Light purple */
+  --color-bg-6: rgba(249, 115, 22, 0.08); /* Light orange */
+  --color-bg-7: rgba(236, 72, 153, 0.08); /* Light pink */
+  --color-bg-8: rgba(6, 182, 212, 0.08); /* Light cyan */
+
+  /* Semantic Color Tokens (Light Mode) */
+  --color-background: var(--color-cream-50);
+  --color-surface: var(--color-cream-100);
+  --color-text: var(--color-slate-900);
+  --color-text-secondary: var(--color-slate-500);
+  --color-primary: var(--color-teal-500);
+  --color-primary-hover: var(--color-teal-600);
+  --color-primary-active: var(--color-teal-700);
+  --color-secondary: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-secondary-hover: rgba(var(--color-brown-600-rgb), 0.2);
+  --color-secondary-active: rgba(var(--color-brown-600-rgb), 0.25);
+  --color-border: rgba(var(--color-brown-600-rgb), 0.2);
+  --color-btn-primary-text: var(--color-cream-50);
+  --color-card-border: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-card-border-inner: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-error: var(--color-red-500);
+  --color-success: var(--color-teal-500);
+  --color-warning: var(--color-orange-500);
+  --color-info: var(--color-slate-500);
+  --color-focus-ring: rgba(var(--color-teal-500-rgb), 0.4);
+  --color-select-caret: rgba(var(--color-slate-900-rgb), 0.8);
+
+  /* Common style patterns */
+  --focus-ring: 0 0 0 3px var(--color-focus-ring);
+  --focus-outline: 2px solid var(--color-primary);
+  --status-bg-opacity: 0.15;
+  --status-border-opacity: 0.25;
+  --select-caret-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23134252' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  --select-caret-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23f5f5f5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+
+  /* RGB versions for opacity control */
+  --color-success-rgb: 33, 128, 141;
+  --color-error-rgb: 192, 21, 47;
+  --color-warning-rgb: 168, 75, 47;
+  --color-info-rgb: 98, 108, 113;
+
+  /* Typography */
+  --font-family-base: "FKGroteskNeue", "Geist", "Inter", -apple-system,
+    BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-family-mono: "Berkeley Mono", ui-monospace, SFMono-Regular, Menlo,
+    Monaco, Consolas, monospace;
+  --font-size-xs: 11px;
+  --font-size-sm: 12px;
+  --font-size-base: 14px;
+  --font-size-md: 14px;
+  --font-size-lg: 16px;
+  --font-size-xl: 18px;
+  --font-size-2xl: 20px;
+  --font-size-3xl: 24px;
+  --font-size-4xl: 30px;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 550;
+  --font-weight-bold: 600;
+  --line-height-tight: 1.2;
+  --line-height-normal: 1.5;
+  --letter-spacing-tight: -0.01em;
+
+  /* Spacing */
+  --space-0: 0;
+  --space-1: 1px;
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+
+  /* Border Radius */
+  --radius-sm: 6px;
+  --radius-base: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.02);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.04),
+    0 2px 4px -1px rgba(0, 0, 0, 0.02);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.04),
+    0 4px 6px -2px rgba(0, 0, 0, 0.02);
+  --shadow-inset-sm: inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.03);
+
+  /* Animation */
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Layout */
+  --container-sm: 640px;
+  --container-md: 768px;
+  --container-lg: 1024px;
+  --container-xl: 1280px;
+}
+
+/* Dark mode colors */
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* RGB versions for opacity control (Dark Mode) */
+    --color-gray-400-rgb: 119, 124, 124;
+    --color-teal-300-rgb: 50, 184, 198;
+    --color-gray-300-rgb: 167, 169, 169;
+    --color-gray-200-rgb: 245, 245, 245;
+
+    /* Background color tokens (Dark Mode) */
+    --color-bg-1: rgba(29, 78, 216, 0.15); /* Dark blue */
+    --color-bg-2: rgba(180, 83, 9, 0.15); /* Dark yellow */
+    --color-bg-3: rgba(21, 128, 61, 0.15); /* Dark green */
+    --color-bg-4: rgba(185, 28, 28, 0.15); /* Dark red */
+    --color-bg-5: rgba(107, 33, 168, 0.15); /* Dark purple */
+    --color-bg-6: rgba(194, 65, 12, 0.15); /* Dark orange */
+    --color-bg-7: rgba(190, 24, 93, 0.15); /* Dark pink */
+    --color-bg-8: rgba(8, 145, 178, 0.15); /* Dark cyan */
+
+    /* Semantic Color Tokens (Dark Mode) */
+    --color-background: var(--color-charcoal-700);
+    --color-surface: var(--color-charcoal-800);
+    --color-text: var(--color-gray-200);
+    --color-text-secondary: rgba(var(--color-gray-300-rgb), 0.7);
+    --color-primary: var(--color-teal-300);
+    --color-primary-hover: var(--color-teal-400);
+    --color-primary-active: var(--color-teal-800);
+    --color-secondary: rgba(var(--color-gray-400-rgb), 0.15);
+    --color-secondary-hover: rgba(var(--color-gray-400-rgb), 0.25);
+    --color-secondary-active: rgba(var(--color-gray-400-rgb), 0.3);
+    --color-border: rgba(var(--color-gray-400-rgb), 0.3);
+    --color-error: var(--color-red-400);
+    --color-success: var(--color-teal-300);
+    --color-warning: var(--color-orange-400);
+    --color-info: var(--color-gray-300);
+    --color-focus-ring: rgba(var(--color-teal-300-rgb), 0.4);
+    --color-btn-primary-text: var(--color-slate-900);
+    --color-card-border: rgba(var(--color-gray-400-rgb), 0.2);
+    --color-card-border-inner: rgba(var(--color-gray-400-rgb), 0.15);
+    --shadow-inset-sm: inset 0 1px 0 rgba(255, 255, 255, 0.1),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.15);
+    --button-border-secondary: rgba(var(--color-gray-400-rgb), 0.2);
+    --color-border-secondary: rgba(var(--color-gray-400-rgb), 0.2);
+    --color-select-caret: rgba(var(--color-gray-200-rgb), 0.8);
+
+    /* Common style patterns - updated for dark mode */
+    --focus-ring: 0 0 0 3px var(--color-focus-ring);
+    --focus-outline: 2px solid var(--color-primary);
+    --status-bg-opacity: 0.15;
+    --status-border-opacity: 0.25;
+    --select-caret-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23134252' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    --select-caret-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23f5f5f5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+
+    /* RGB versions for dark mode */
+    --color-success-rgb: var(--color-teal-300-rgb);
+    --color-error-rgb: var(--color-red-400-rgb);
+    --color-warning-rgb: var(--color-orange-400-rgb);
+    --color-info-rgb: var(--color-gray-300-rgb);
+  }
+}
+
+/* Data attribute for manual theme switching */
+[data-color-scheme="dark"] {
+  /* RGB versions for opacity control (dark mode) */
+  --color-gray-400-rgb: 119, 124, 124;
+  --color-teal-300-rgb: 50, 184, 198;
+  --color-gray-300-rgb: 167, 169, 169;
+  --color-gray-200-rgb: 245, 245, 245;
+
+  /* Colorful background palette - Dark Mode */
+  --color-bg-1: rgba(29, 78, 216, 0.15); /* Dark blue */
+  --color-bg-2: rgba(180, 83, 9, 0.15); /* Dark yellow */
+  --color-bg-3: rgba(21, 128, 61, 0.15); /* Dark green */
+  --color-bg-4: rgba(185, 28, 28, 0.15); /* Dark red */
+  --color-bg-5: rgba(107, 33, 168, 0.15); /* Dark purple */
+  --color-bg-6: rgba(194, 65, 12, 0.15); /* Dark orange */
+  --color-bg-7: rgba(190, 24, 93, 0.15); /* Dark pink */
+  --color-bg-8: rgba(8, 145, 178, 0.15); /* Dark cyan */
+
+  /* Semantic Color Tokens (Dark Mode) */
+  --color-background: var(--color-charcoal-700);
+  --color-surface: var(--color-charcoal-800);
+  --color-text: var(--color-gray-200);
+  --color-text-secondary: rgba(var(--color-gray-300-rgb), 0.7);
+  --color-primary: var(--color-teal-300);
+  --color-primary-hover: var(--color-teal-400);
+  --color-primary-active: var(--color-teal-800);
+  --color-secondary: rgba(var(--color-gray-400-rgb), 0.15);
+  --color-secondary-hover: rgba(var(--color-gray-400-rgb), 0.25);
+  --color-secondary-active: rgba(var(--color-gray-400-rgb), 0.3);
+  --color-border: rgba(var(--color-gray-400-rgb), 0.3);
+  --color-error: var(--color-red-400);
+  --color-success: var(--color-teal-300);
+  --color-warning: var(--color-orange-400);
+  --color-info: var(--color-gray-300);
+  --color-focus-ring: rgba(var(--color-teal-300-rgb), 0.4);
+  --color-btn-primary-text: var(--color-slate-900);
+  --color-card-border: rgba(var(--color-gray-400-rgb), 0.15);
+  --color-card-border-inner: rgba(var(--color-gray-400-rgb), 0.15);
+  --shadow-inset-sm: inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.15);
+  --color-border-secondary: rgba(var(--color-gray-400-rgb), 0.2);
+  --color-select-caret: rgba(var(--color-gray-200-rgb), 0.8);
+
+  /* Common style patterns - updated for dark mode */
+  --focus-ring: 0 0 0 3px var(--color-focus-ring);
+  --focus-outline: 2px solid var(--color-primary);
+  --status-bg-opacity: 0.15;
+  --status-border-opacity: 0.25;
+  --select-caret-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23134252' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  --select-caret-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23f5f5f5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+
+  /* RGB versions for dark mode */
+  --color-success-rgb: var(--color-teal-300-rgb);
+  --color-error-rgb: var(--color-red-400-rgb);
+  --color-warning-rgb: var(--color-orange-400-rgb);
+  --color-info-rgb: var(--color-gray-300-rgb);
+}
+
+[data-color-scheme="light"] {
+  /* RGB versions for opacity control (light mode) */
+  --color-brown-600-rgb: 94, 82, 64;
+  --color-teal-500-rgb: 33, 128, 141;
+  --color-slate-900-rgb: 19, 52, 59;
+
+  /* Semantic Color Tokens (Light Mode) */
+  --color-background: var(--color-cream-50);
+  --color-surface: var(--color-cream-100);
+  --color-text: var(--color-slate-900);
+  --color-text-secondary: var(--color-slate-500);
+  --color-primary: var(--color-teal-500);
+  --color-primary-hover: var(--color-teal-600);
+  --color-primary-active: var(--color-teal-700);
+  --color-secondary: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-secondary-hover: rgba(var(--color-brown-600-rgb), 0.2);
+  --color-secondary-active: rgba(var(--color-brown-600-rgb), 0.25);
+  --color-border: rgba(var(--color-brown-600-rgb), 0.2);
+  --color-btn-primary-text: var(--color-cream-50);
+  --color-card-border: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-card-border-inner: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-error: var(--color-red-500);
+  --color-success: var(--color-teal-500);
+  --color-warning: var(--color-orange-500);
+  --color-info: var(--color-slate-500);
+  --color-focus-ring: rgba(var(--color-teal-500-rgb), 0.4);
+
+  /* RGB versions for light mode */
+  --color-success-rgb: var(--color-teal-500-rgb);
+  --color-error-rgb: var(--color-red-500-rgb);
+  --color-warning-rgb: var(--color-orange-500-rgb);
+  --color-info-rgb: var(--color-slate-500-rgb);
+}
+
+/* Base styles */
+html {
+  font-size: var(--font-size-base);
+  font-family: var(--font-family-base);
+  line-height: var(--line-height-normal);
+  color: var(--color-text);
+  background-color: var(--color-background);
+  -webkit-font-smoothing: antialiased;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+/* Typography */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+  color: var(--color-text);
+  letter-spacing: var(--letter-spacing-tight);
+}
+
+h1 {
+  font-size: var(--font-size-4xl);
+}
+h2 {
+  font-size: var(--font-size-3xl);
+}
+h3 {
+  font-size: var(--font-size-2xl);
+}
+h4 {
+  font-size: var(--font-size-xl);
+}
+h5 {
+  font-size: var(--font-size-lg);
+}
+h6 {
+  font-size: var(--font-size-md);
+}
+
+p {
+  margin: 0 0 var(--space-16) 0;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+
+a:hover {
+  color: var(--color-primary-hover);
+}
+
+code,
+pre {
+  font-family: var(--font-family-mono);
+  font-size: calc(var(--font-size-base) * 0.95);
+  background-color: var(--color-secondary);
+  border-radius: var(--radius-sm);
+}
+
+code {
+  padding: var(--space-1) var(--space-4);
+}
+
+pre {
+  padding: var(--space-16);
+  margin: var(--space-16) 0;
+  overflow: auto;
+  border: 1px solid var(--color-border);
+}
+
+pre code {
+  background: none;
+  padding: 0;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-8) var(--space-16);
+  border-radius: var(--radius-base);
+  font-size: var(--font-size-base);
+  font-weight: 500;
+  line-height: 1.5;
+  cursor: pointer;
+  transition: all var(--duration-normal) var(--ease-standard);
+  border: none;
+  text-decoration: none;
+  position: relative;
+}
+
+.btn:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.btn--primary {
+  background: var(--color-primary);
+  color: var(--color-btn-primary-text);
+}
+
+.btn--primary:hover {
+  background: var(--color-primary-hover);
+}
+
+.btn--primary:active {
+  background: var(--color-primary-active);
+}
+
+.btn--secondary {
+  background: var(--color-secondary);
+  color: var(--color-text);
+}
+
+.btn--secondary:hover {
+  background: var(--color-secondary-hover);
+}
+
+.btn--secondary:active {
+  background: var(--color-secondary-active);
+}
+
+.btn--outline {
+  background: transparent;
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+}
+
+.btn--outline:hover {
+  background: var(--color-secondary);
+}
+
+.btn--sm {
+  padding: var(--space-4) var(--space-12);
+  font-size: var(--font-size-sm);
+  border-radius: var(--radius-sm);
+}
+
+.btn--lg {
+  padding: var(--space-10) var(--space-20);
+  font-size: var(--font-size-lg);
+  border-radius: var(--radius-md);
+}
+
+.btn--full-width {
+  width: 100%;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Form elements */
+.form-control {
+  display: block;
+  width: 100%;
+  padding: var(--space-8) var(--space-12);
+  font-size: var(--font-size-md);
+  line-height: 1.5;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-base);
+  transition: border-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard);
+}
+
+textarea.form-control {
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-base);
+}
+
+select.form-control {
+  padding: var(--space-8) var(--space-12);
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-image: var(--select-caret-light);
+  background-repeat: no-repeat;
+  background-position: right var(--space-12) center;
+  background-size: 16px;
+  padding-right: var(--space-32);
+}
+
+/* Add a dark mode specific caret */
+@media (prefers-color-scheme: dark) {
+  select.form-control {
+    background-image: var(--select-caret-dark);
+  }
+}
+
+/* Also handle data-color-scheme */
+[data-color-scheme="dark"] select.form-control {
+  background-image: var(--select-caret-dark);
+}
+
+[data-color-scheme="light"] select.form-control {
+  background-image: var(--select-caret-light);
+}
+
+.form-control:focus {
+  border-color: var(--color-primary);
+  outline: var(--focus-outline);
+}
+
+.form-label {
+  display: block;
+  margin-bottom: var(--space-8);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-sm);
+}
+
+.form-group {
+  margin-bottom: var(--space-16);
+}
+
+/* Card component */
+.card {
+  background-color: var(--color-surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-card-border);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: box-shadow var(--duration-normal) var(--ease-standard);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.card__body {
+  padding: var(--space-16);
+}
+
+.card__header,
+.card__footer {
+  padding: var(--space-16);
+  border-bottom: 1px solid var(--color-card-border-inner);
+}
+
+/* Status indicators - simplified with CSS variables */
+.status {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-6) var(--space-12);
+  border-radius: var(--radius-full);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-sm);
+}
+
+.status--success {
+  background-color: rgba(
+    var(--color-success-rgb, 33, 128, 141),
+    var(--status-bg-opacity)
+  );
+  color: var(--color-success);
+  border: 1px solid
+    rgba(var(--color-success-rgb, 33, 128, 141), var(--status-border-opacity));
+}
+
+.status--error {
+  background-color: rgba(
+    var(--color-error-rgb, 192, 21, 47),
+    var(--status-bg-opacity)
+  );
+  color: var(--color-error);
+  border: 1px solid
+    rgba(var(--color-error-rgb, 192, 21, 47), var(--status-border-opacity));
+}
+
+.status--warning {
+  background-color: rgba(
+    var(--color-warning-rgb, 168, 75, 47),
+    var(--status-bg-opacity)
+  );
+  color: var(--color-warning);
+  border: 1px solid
+    rgba(var(--color-warning-rgb, 168, 75, 47), var(--status-border-opacity));
+}
+
+.status--info {
+  background-color: rgba(
+    var(--color-info-rgb, 98, 108, 113),
+    var(--status-bg-opacity)
+  );
+  color: var(--color-info);
+  border: 1px solid
+    rgba(var(--color-info-rgb, 98, 108, 113), var(--status-border-opacity));
+}
+
+/* Container layout */
+.container {
+  width: 100%;
+  margin-right: auto;
+  margin-left: auto;
+  padding-right: var(--space-16);
+  padding-left: var(--space-16);
+}
+
+@media (min-width: 640px) {
+  .container {
+    max-width: var(--container-sm);
+  }
+}
+@media (min-width: 768px) {
+  .container {
+    max-width: var(--container-md);
+  }
+}
+@media (min-width: 1024px) {
+  .container {
+    max-width: var(--container-lg);
+  }
+}
+@media (min-width: 1280px) {
+  .container {
+    max-width: var(--container-xl);
+  }
+}
+
+/* Utility classes */
+.flex {
+  display: flex;
+}
+.flex-col {
+  flex-direction: column;
+}
+.items-center {
+  align-items: center;
+}
+.justify-center {
+  justify-content: center;
+}
+.justify-between {
+  justify-content: space-between;
+}
+.gap-4 {
+  gap: var(--space-4);
+}
+.gap-8 {
+  gap: var(--space-8);
+}
+.gap-16 {
+  gap: var(--space-16);
+}
+
+.m-0 {
+  margin: 0;
+}
+.mt-8 {
+  margin-top: var(--space-8);
+}
+.mb-8 {
+  margin-bottom: var(--space-8);
+}
+.mx-8 {
+  margin-left: var(--space-8);
+  margin-right: var(--space-8);
+}
+.my-8 {
+  margin-top: var(--space-8);
+  margin-bottom: var(--space-8);
+}
+
+.p-0 {
+  padding: 0;
+}
+.py-8 {
+  padding-top: var(--space-8);
+  padding-bottom: var(--space-8);
+}
+.px-8 {
+  padding-left: var(--space-8);
+  padding-right: var(--space-8);
+}
+.py-16 {
+  padding-top: var(--space-16);
+  padding-bottom: var(--space-16);
+}
+.px-16 {
+  padding-left: var(--space-16);
+  padding-right: var(--space-16);
+}
+
+.block {
+  display: block;
+}
+.hidden {
+  display: none;
+}
+
+/* Accessibility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: 2px;
+}
+
+/* Dark mode specifics */
+[data-color-scheme="dark"] .btn--outline {
+  border: 1px solid var(--color-border-secondary);
+}
+
+@font-face {
+  font-family: 'FKGroteskNeue';
+  src: url('https://r2cdn.perplexity.ai/fonts/FKGroteskNeue.woff2')
+    format('woff2');
+}
+
+/* END PERPLEXITY DESIGN SYSTEM */
+/* Presentation specific styles */
+.presentation-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--color-bg-1), var(--color-bg-8));
+  position: relative;
+  overflow: hidden;
+}
+
+/* Progress bar */
+.progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 6px;
+  background: rgba(var(--color-slate-500-rgb), 0.3);
+  z-index: 1000;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-primary-hover));
+  width: 11.11%;
+  transition: width var(--duration-normal) var(--ease-standard);
+  box-shadow: 0 0 10px rgba(var(--color-teal-500-rgb), 0.4);
+}
+
+/* Slide counter */
+.slide-counter {
+  position: fixed;
+  top: var(--space-20);
+  right: var(--space-20);
+  background: var(--color-surface);
+  padding: var(--space-10) var(--space-16);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+  z-index: 1000;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--color-card-border);
+}
+
+/* Slides wrapper */
+.slides-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Individual slide */
+.slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translateX(100%);
+  transition: all var(--duration-normal) var(--ease-standard);
+  padding: var(--space-32);
+}
+
+.slide.active {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.slide.prev {
+  transform: translateX(-100%);
+}
+
+/* Slide content */
+.slide-content {
+  max-width: 900px;
+  width: 100%;
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  padding: var(--space-32);
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--color-card-border);
+  text-align: center;
+}
+
+/* Slide header */
+.slide-header {
+  margin-bottom: var(--space-32);
+}
+
+.slide-header .icon {
+  font-size: 4rem;
+  margin-bottom: var(--space-16);
+  display: block;
+}
+
+.slide-header h1 {
+  font-size: var(--font-size-4xl);
+  margin-bottom: var(--space-8);
+  color: var(--color-primary);
+}
+
+.slide-header h2 {
+  font-size: var(--font-size-3xl);
+  margin-bottom: var(--space-8);
+  color: var(--color-primary);
+}
+
+.subtitle {
+  font-size: var(--font-size-xl);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-24);
+}
+
+/* Highlight stats */
+.highlight-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-24);
+  margin-top: var(--space-32);
+}
+
+.stat {
+  background: var(--color-bg-1);
+  padding: var(--space-24);
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(var(--color-teal-500-rgb), 0.2);
+}
+
+.stat-value {
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary);
+  margin-bottom: var(--space-8);
+}
+
+.stat-label {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-medium);
+}
+
+/* Info grid */
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-24);
+}
+
+.info-card {
+  background: var(--color-bg-3);
+  padding: var(--space-24);
+  border-radius: var(--radius-md);
+  text-align: center;
+  border: 1px solid rgba(var(--color-success-rgb), 0.2);
+}
+
+.card-icon {
+  font-size: 2.5rem;
+  margin-bottom: var(--space-16);
+}
+
+.info-card h3 {
+  font-size: var(--font-size-xl);
+  margin-bottom: var(--space-12);
+  color: var(--color-text);
+}
+
+.info-card p {
+  font-size: var(--font-size-base);
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+/* Timeline */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  text-align: left;
+}
+
+.timeline-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-16);
+  background: var(--color-bg-2);
+  padding: var(--space-20);
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(var(--color-warning-rgb), 0.2);
+}
+
+.timeline-icon {
+  font-size: 1.5rem;
+  background: var(--color-primary);
+  color: var(--color-btn-primary-text);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.timeline-content h3 {
+  font-size: var(--font-size-lg);
+  margin-bottom: var(--space-8);
+}
+
+.timeline-content p {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+/* Services list */
+.services-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-20);
+  text-align: left;
+}
+
+.service-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+  background: var(--color-bg-5);
+  padding: var(--space-20);
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(147, 51, 234, 0.2);
+}
+
+.service-icon {
+  font-size: 2rem;
+  background: var(--color-primary);
+  color: var(--color-btn-primary-text);
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.service-content h3 {
+  font-size: var(--font-size-lg);
+  margin-bottom: var(--space-8);
+}
+
+.service-content p {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+/* Process steps */
+.process-steps {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-24);
+  text-align: left;
+}
+
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-16);
+  background: var(--color-bg-6);
+  padding: var(--space-20);
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(var(--color-orange-500-rgb), 0.2);
+}
+
+.step-number {
+  background: var(--color-primary);
+  color: var(--color-btn-primary-text);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-sm);
+  flex-shrink: 0;
+}
+
+.step-content h3 {
+  font-size: var(--font-size-lg);
+  margin-bottom: var(--space-8);
+}
+
+.step-content p {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+/* Fees grid */
+.fees-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-24);
+  margin-bottom: var(--space-24);
+}
+
+.fee-card {
+  padding: var(--space-24);
+  border-radius: var(--radius-md);
+  text-align: left;
+}
+
+.fee-card.success {
+  background: var(--color-bg-3);
+  border: 1px solid rgba(var(--color-success-rgb), 0.3);
+}
+
+.fee-card.info {
+  background: var(--color-bg-1);
+  border: 1px solid rgba(var(--color-info-rgb), 0.3);
+}
+
+.fee-card h3 {
+  font-size: var(--font-size-lg);
+  margin-bottom: var(--space-16);
+}
+
+.fee-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.fee-card li {
+  padding: var(--space-8) 0;
+  color: var(--color-text-secondary);
+  border-bottom: 1px solid var(--color-card-border-inner);
+}
+
+.fee-card li:last-child {
+  border-bottom: none;
+}
+
+/* Promo banner */
+.promo-banner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+  background: var(--color-bg-7);
+  padding: var(--space-20);
+  border-radius: var(--radius-md);
+  border: 2px solid rgba(var(--color-primary-rgb, 33, 128, 141), 0.3);
+  text-align: left;
+}
+
+.promo-icon {
+  font-size: 2rem;
+}
+
+.promo-content h3 {
+  font-size: var(--font-size-lg);
+  margin-bottom: var(--space-8);
+  color: var(--color-primary);
+}
+
+.promo-content p {
+  margin: 0;
+  color: var(--color-text);
+  font-weight: var(--font-weight-medium);
+}
+
+/* Rating section */
+.rating-section {
+  margin-bottom: var(--space-32);
+}
+
+.rating-score {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-24);
+  background: var(--color-bg-2);
+  padding: var(--space-24);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-24);
+}
+
+.score {
+  font-size: 3rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary);
+}
+
+.score-details {
+  text-align: left;
+}
+
+.stars {
+  font-size: var(--font-size-lg);
+  margin-bottom: var(--space-4);
+}
+
+.platform {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-medium);
+}
+
+/* Opinions grid */
+.opinions-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-24);
+  text-align: left;
+}
+
+.opinion-column h3 {
+  font-size: var(--font-size-lg);
+  margin-bottom: var(--space-16);
+}
+
+.opinion-column h3.positive {
+  color: var(--color-success);
+}
+
+.opinion-column h3.improvement {
+  color: var(--color-warning);
+}
+
+.opinion-column ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.opinion-column li {
+  padding: var(--space-8) 0;
+  color: var(--color-text-secondary);
+  border-bottom: 1px solid var(--color-card-border-inner);
+}
+
+.opinion-column li:last-child {
+  border-bottom: none;
+}
+
+/* Features grid */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--space-20);
+}
+
+.feature-card {
+  background: var(--color-bg-8);
+  padding: var(--space-20);
+  border-radius: var(--radius-md);
+  text-align: center;
+  border: 1px solid rgba(var(--color-teal-500-rgb), 0.2);
+}
+
+.feature-icon {
+  font-size: 2rem;
+  margin-bottom: var(--space-16);
+}
+
+.feature-card h3 {
+  font-size: var(--font-size-lg);
+  margin-bottom: var(--space-12);
+  color: var(--color-primary);
+}
+
+.feature-card p {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+/* Summary content */
+.summary-content {
+  text-align: center;
+}
+
+.summary-content h3 {
+  font-size: var(--font-size-2xl);
+  margin-bottom: var(--space-32);
+  color: var(--color-primary);
+}
+
+.summary-points {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  margin-bottom: var(--space-32);
+  text-align: left;
+}
+
+.summary-point {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-12);
+  background: var(--color-bg-3);
+  padding: var(--space-16) var(--space-20);
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(var(--color-success-rgb), 0.2);
+}
+
+.point-icon {
+  color: var(--color-success);
+  font-weight: var(--font-weight-bold);
+  flex-shrink: 0;
+}
+
+.summary-point p {
+  margin: 0;
+  color: var(--color-text);
+}
+
+.cta-section {
+  background: var(--color-bg-1);
+  padding: var(--space-24);
+  border-radius: var(--radius-md);
+  border: 2px solid rgba(var(--color-primary-rgb, 33, 128, 141), 0.3);
+}
+
+.cta-text {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+  margin-bottom: var(--space-12);
+}
+
+.cta-link {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary);
+}
+
+/* Navigation - FIXED POSITIONING AND VISIBILITY */
+.navigation {
+  position: fixed;
+  bottom: var(--space-32);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: var(--space-20);
+  z-index: 1000;
+}
+
+.nav-btn {
+  background: var(--color-surface);
+  border: 2px solid var(--color-primary);
+  color: var(--color-primary);
+  padding: var(--space-16) var(--space-24);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-standard);
+  box-shadow: var(--shadow-md);
+  min-width: 140px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-btn:hover {
+  background: var(--color-primary);
+  color: var(--color-btn-primary-text);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.nav-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.nav-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.nav-btn:disabled:hover {
+  background: var(--color-surface);
+  color: var(--color-primary);
+  transform: none;
+  box-shadow: var(--shadow-md);
+}
+
+/* Slide indicators - FIXED POSITIONING AND VISIBILITY */
+.slide-indicators {
+  position: fixed;
+  bottom: var(--space-32);
+  right: var(--space-32);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  z-index: 1000;
+}
+
+.indicator {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgba(var(--color-slate-500-rgb), 0.4);
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-standard);
+  border: 2px solid transparent;
+  position: relative;
+}
+
+.indicator.active {
+  background: var(--color-primary);
+  transform: scale(1.3);
+  border-color: var(--color-surface);
+  box-shadow: 0 0 0 2px var(--color-primary);
+}
+
+.indicator:hover {
+  background: var(--color-primary-hover);
+  transform: scale(1.2);
+}
+
+.indicator::before {
+  content: attr(data-slide);
+  position: absolute;
+  right: calc(100% + var(--space-12));
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--color-surface);
+  color: var(--color-text);
+  padding: var(--space-4) var(--space-8);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-fast) var(--ease-standard);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--color-card-border);
+}
+
+.indicator:hover::before {
+  opacity: 1;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .slide {
+    padding: var(--space-16);
+  }
+  
+  .slide-content {
+    padding: var(--space-20);
+  }
+  
+  .highlight-stats {
+    grid-template-columns: 1fr;
+    gap: var(--space-16);
+  }
+  
+  .info-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-16);
+  }
+  
+  .process-steps {
+    grid-template-columns: 1fr;
+    gap: var(--space-16);
+  }
+  
+  .fees-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-16);
+  }
+  
+  .opinions-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-16);
+  }
+  
+  .features-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-16);
+  }
+  
+  .rating-score {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .promo-banner {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .slide-counter {
+    top: var(--space-12);
+    right: var(--space-12);
+    font-size: var(--font-size-xs);
+    padding: var(--space-8) var(--space-12);
+  }
+  
+  .navigation {
+    bottom: var(--space-20);
+    gap: var(--space-12);
+  }
+  
+  .nav-btn {
+    padding: var(--space-12) var(--space-16);
+    font-size: var(--font-size-sm);
+    min-width: 120px;
+    height: 44px;
+  }
+  
+  .slide-indicators {
+    bottom: var(--space-20);
+    right: var(--space-20);
+    gap: var(--space-8);
+  }
+  
+  .indicator {
+    width: 14px;
+    height: 14px;
+  }
+  
+  .indicator::before {
+    display: none;
+  }
+}
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <!-- Progress indicator -->
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        
+        <!-- Slide counter -->
+        <div class="slide-counter">
+            <span id="currentSlide">1</span> / <span id="totalSlides">9</span>
+        </div>
+
+        <!-- Slides -->
+        <div class="slides-wrapper">
+            <!-- Slide 1: Título -->
+            <div class="slide active" data-slide="1">
+                <div class="slide-content">
+                    <div class="slide-header">
+                        <div class="icon">🏦</div>
+                        <h1>Raisin Bank</h1>
+                        <h2>Plataforma Europea de Ahorro</h2>
+                    </div>
+                    <div class="slide-body">
+                        <p class="subtitle">Tu puerta de acceso a más de 400 bancos europeos</p>
+                        <div class="highlight-stats">
+                            <div class="stat">
+                                <div class="stat-value">400+</div>
+                                <div class="stat-label">Bancos Europeos</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">30+</div>
+                                <div class="stat-label">Países</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">100%</div>
+                                <div class="stat-label">Online</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 2: ¿Qué es Raisin? -->
+            <div class="slide" data-slide="2">
+                <div class="slide-content">
+                    <div class="slide-header">
+                        <div class="icon">❓</div>
+                        <h2>¿Qué es Raisin?</h2>
+                    </div>
+                    <div class="slide-body">
+                        <div class="info-grid">
+                            <div class="info-card">
+                                <div class="card-icon">🏢</div>
+                                <h3>Fintech Alemana</h3>
+                                <p>Empresa de tecnología financiera líder en Europa</p>
+                            </div>
+                            <div class="info-card">
+                                <div class="card-icon">🌍</div>
+                                <h3>Plataforma Digital</h3>
+                                <p>Conecta ahorradores con bancos de toda Europa</p>
+                            </div>
+                            <div class="info-card">
+                                <div class="card-icon">🔒</div>
+                                <h3>100% Seguro</h3>
+                                <p>Fondos garantizados hasta 100.000€ por banco</p>
+                            </div>
+                            <div class="info-card">
+                                <div class="card-icon">💰</div>
+                                <h3>Sin Comisiones</h3>
+                                <p>Apertura, mantenimiento y cancelación gratuitos</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 3: Historia y Regulación -->
+            <div class="slide" data-slide="3">
+                <div class="slide-content">
+                    <div class="slide-header">
+                        <div class="icon">📋</div>
+                        <h2>Historia y Regulación</h2>
+                    </div>
+                    <div class="slide-body">
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-icon">📅</div>
+                                <div class="timeline-content">
+                                    <h3>Fundación</h3>
+                                    <p><strong>2012 en Berlín</strong> - Inicio de operaciones como fintech</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-icon">🏛️</div>
+                                <div class="timeline-content">
+                                    <h3>Regulación Alemana</h3>
+                                    <p><strong>Raisin Bank AG</strong> - Regulado por BaFin (autoridad alemana)</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-icon">🇪🇸</div>
+                                <div class="timeline-content">
+                                    <h3>Supervisión en España</h3>
+                                    <p>Operaciones supervisadas por el <strong>Banco de España</strong></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 4: Productos y Servicios -->
+            <div class="slide" data-slide="4">
+                <div class="slide-content">
+                    <div class="slide-header">
+                        <div class="icon">🛍️</div>
+                        <h2>Productos y Servicios</h2>
+                    </div>
+                    <div class="slide-body">
+                        <div class="services-list">
+                            <div class="service-item">
+                                <div class="service-icon">💵</div>
+                                <div class="service-content">
+                                    <h3>Depósitos a Plazo</h3>
+                                    <p>Plazos de 3 meses a 10 años con tipos competitivos</p>
+                                </div>
+                            </div>
+                            <div class="service-item">
+                                <div class="service-icon">💳</div>
+                                <div class="service-content">
+                                    <h3>Cuentas Remuneradas</h3>
+                                    <p>Cuentas de ahorro con rentabilidad diaria</p>
+                                </div>
+                            </div>
+                            <div class="service-item">
+                                <div class="service-icon">🌐</div>
+                                <div class="service-content">
+                                    <h3>Acceso a 400+ Bancos</h3>
+                                    <p>Productos de más de 30 países europeos</p>
+                                </div>
+                            </div>
+                            <div class="service-item">
+                                <div class="service-icon">📱</div>
+                                <div class="service-content">
+                                    <h3>Gestión Digital</h3>
+                                    <p>Plataforma web y app móvil intuitiva</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 5: Cómo Abrir Cuenta -->
+            <div class="slide" data-slide="5">
+                <div class="slide-content">
+                    <div class="slide-header">
+                        <div class="icon">📝</div>
+                        <h2>Cómo Abrir Cuenta</h2>
+                    </div>
+                    <div class="slide-body">
+                        <div class="process-steps">
+                            <div class="step">
+                                <div class="step-number">1</div>
+                                <div class="step-content">
+                                    <h3>Registro Online</h3>
+                                    <p>Regístrate en www.raisin.es con tus datos personales</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <div class="step-number">2</div>
+                                <div class="step-content">
+                                    <h3>Verificación Digital</h3>
+                                    <p>Verificación de identidad de forma digital</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <div class="step-number">3</div>
+                                <div class="step-content">
+                                    <h3>IBAN Español</h3>
+                                    <p>Proporcionar tu IBAN de banco español</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <div class="step-number">4</div>
+                                <div class="step-content">
+                                    <h3>Validación</h3>
+                                    <p>Validación completa en 1-2 días laborables</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 6: Comisiones y Condiciones -->
+            <div class="slide" data-slide="6">
+                <div class="slide-content">
+                    <div class="slide-header">
+                        <div class="icon">💸</div>
+                        <h2>Comisiones y Condiciones</h2>
+                    </div>
+                    <div class="slide-body">
+                        <div class="fees-grid">
+                            <div class="fee-card success">
+                                <h3>✅ Sin Comisiones</h3>
+                                <ul>
+                                    <li>Apertura gratuita</li>
+                                    <li>Mantenimiento gratuito</li>
+                                    <li>Cancelación gratuita</li>
+                                    <li>Transferencias sin coste</li>
+                                </ul>
+                            </div>
+                            <div class="fee-card info">
+                                <h3>💰 Condiciones</h3>
+                                <ul>
+                                    <li>Importe mínimo: <strong>desde 1€</strong></li>
+                                    <li>Plazos: <strong>3 meses - 10 años</strong></li>
+                                    <li>Garantía: <strong>hasta 100.000€</strong></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="promo-banner">
+                            <div class="promo-icon">🎉</div>
+                            <div class="promo-content">
+                                <h3>Cuenta Bienvenida</h3>
+                                <p><strong>3,33% TAE</strong> durante 3 meses - Máximo 60.000€</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 7: Opiniones de Clientes 2025 -->
+            <div class="slide" data-slide="7">
+                <div class="slide-content">
+                    <div class="slide-header">
+                        <div class="icon">⭐</div>
+                        <h2>Opiniones de Clientes 2025</h2>
+                    </div>
+                    <div class="slide-body">
+                        <div class="rating-section">
+                            <div class="rating-score">
+                                <div class="score">4.2</div>
+                                <div class="score-details">
+                                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                                    <div class="platform">Trustpilot</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="opinions-grid">
+                            <div class="opinion-column">
+                                <h3 class="positive">✅ Puntos Fuertes</h3>
+                                <ul>
+                                    <li>Facilidad de uso</li>
+                                    <li>Rentabilidad superior</li>
+                                    <li>Seguridad y regulación</li>
+                                    <li>Sin comisiones</li>
+                                    <li>Retiradas rápidas</li>
+                                    <li>Plataforma intuitiva</li>
+                                </ul>
+                            </div>
+                            <div class="opinion-column">
+                                <h3 class="improvement">⚠️ Áreas de Mejora</h3>
+                                <ul>
+                                    <li>Proceso verificación lento</li>
+                                    <li>Atención al cliente</li>
+                                    <li>Documentación fiscal</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 8: Características Destacadas -->
+            <div class="slide" data-slide="8">
+                <div class="slide-content">
+                    <div class="slide-header">
+                        <div class="icon">⭐</div>
+                        <h2>Características Destacadas</h2>
+                    </div>
+                    <div class="slide-body">
+                        <div class="features-grid">
+                            <div class="feature-card">
+                                <div class="feature-icon">💻</div>
+                                <h3>100% Online</h3>
+                                <p>Operación completamente digital sin necesidad de oficinas</p>
+                            </div>
+                            <div class="feature-card">
+                                <div class="feature-icon">🏦</div>
+                                <h3>Sin Cambiar de Banco</h3>
+                                <p>Mantén tu banco principal, usa Raisin solo para ahorrar</p>
+                            </div>
+                            <div class="feature-card">
+                                <div class="feature-icon">📈</div>
+                                <h3>Tipos Superiores</h3>
+                                <p>Rentabilidad muy superior a bancos tradicionales</p>
+                            </div>
+                            <div class="feature-card">
+                                <div class="feature-icon">🌍</div>
+                                <h3>Diversificación</h3>
+                                <p>Acceso a ahorro en toda Europa desde España</p>
+                            </div>
+                            <div class="feature-card">
+                                <div class="feature-icon">🛡️</div>
+                                <h3>Máxima Seguridad</h3>
+                                <p>Fondos garantizados por sistemas europeos</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 9: Resumen -->
+            <div class="slide" data-slide="9">
+                <div class="slide-content">
+                    <div class="slide-header">
+                        <div class="icon">🎯</div>
+                        <h2>Resumen</h2>
+                    </div>
+                    <div class="slide-body">
+                        <div class="summary-content">
+                            <h3>Raisin Bank: Tu Mejor Opción de Ahorro</h3>
+                            <div class="summary-points">
+                                <div class="summary-point">
+                                    <div class="point-icon">✅</div>
+                                    <p><strong>Fintech alemana regulada</strong> con presencia en España</p>
+                                </div>
+                                <div class="summary-point">
+                                    <div class="point-icon">✅</div>
+                                    <p><strong>Acceso a 400+ bancos</strong> europeos desde una plataforma</p>
+                                </div>
+                                <div class="summary-point">
+                                    <div class="point-icon">✅</div>
+                                    <p><strong>Sin comisiones</strong> y con garantía hasta 100.000€</p>
+                                </div>
+                                <div class="summary-point">
+                                    <div class="point-icon">✅</div>
+                                    <p><strong>Rentabilidad superior</strong> a bancos tradicionales</p>
+                                </div>
+                                <div class="summary-point">
+                                    <div class="point-icon">✅</div>
+                                    <p><strong>Operación 100% digital</strong> con app intuitiva</p>
+                                </div>
+                            </div>
+                            <div class="cta-section">
+                                <p class="cta-text">¡Empieza a hacer crecer tu ahorro hoy!</p>
+                                <div class="cta-link">www.raisin.es</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="navigation">
+            <button class="nav-btn prev-btn" id="prevBtn">← Anterior</button>
+            <button class="nav-btn next-btn" id="nextBtn">Siguiente →</button>
+        </div>
+
+        <!-- Slide indicators -->
+        <div class="slide-indicators">
+            <div class="indicator active" data-slide="1"></div>
+            <div class="indicator" data-slide="2"></div>
+            <div class="indicator" data-slide="3"></div>
+            <div class="indicator" data-slide="4"></div>
+            <div class="indicator" data-slide="5"></div>
+            <div class="indicator" data-slide="6"></div>
+            <div class="indicator" data-slide="7"></div>
+            <div class="indicator" data-slide="8"></div>
+            <div class="indicator" data-slide="9"></div>
+        </div>
+    </div>
+
+    <script>
+        class PresentationController {
+    constructor() {
+        this.currentSlide = 1;
+        this.totalSlides = 9;
+        this.slides = document.querySelectorAll('.slide');
+        this.indicators = document.querySelectorAll('.indicator');
+        this.prevBtn = document.getElementById('prevBtn');
+        this.nextBtn = document.getElementById('nextBtn');
+        this.progressFill = document.getElementById('progressFill');
+        this.currentSlideSpan = document.getElementById('currentSlide');
+        this.totalSlidesSpan = document.getElementById('totalSlides');
+        
+        this.init();
+    }
+    
+    init() {
+        // Set initial state
+        this.updateSlideCounter();
+        this.updateProgress();
+        this.updateNavigationButtons();
+        
+        // Add event listeners
+        this.addEventListeners();
+        
+        // Show first slide
+        this.showSlide(1);
+    }
+    
+    addEventListeners() {
+        // Navigation buttons
+        this.prevBtn.addEventListener('click', () => this.previousSlide());
+        this.nextBtn.addEventListener('click', () => this.nextSlide());
+        
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => this.handleKeyPress(e));
+        
+        // Indicator clicks
+        this.indicators.forEach((indicator, index) => {
+            indicator.addEventListener('click', () => this.goToSlide(index + 1));
+        });
+        
+        // Touch/swipe support for mobile
+        this.addTouchSupport();
+    }
+    
+    addTouchSupport() {
+        let startX = 0;
+        let endX = 0;
+        const slidesWrapper = document.querySelector('.slides-wrapper');
+        
+        slidesWrapper.addEventListener('touchstart', (e) => {
+            startX = e.touches[0].clientX;
+        });
+        
+        slidesWrapper.addEventListener('touchend', (e) => {
+            endX = e.changedTouches[0].clientX;
+            this.handleSwipe();
+        });
+        
+        const handleSwipe = () => {
+            const threshold = 50; // Minimum swipe distance
+            const diff = startX - endX;
+            
+            if (Math.abs(diff) > threshold) {
+                if (diff > 0) {
+                    // Swipe left - next slide
+                    this.nextSlide();
+                } else {
+                    // Swipe right - previous slide
+                    this.previousSlide();
+                }
+            }
+        };
+        
+        this.handleSwipe = handleSwipe;
+    }
+    
+    handleKeyPress(event) {
+        switch(event.key) {
+            case 'ArrowLeft':
+            case 'ArrowUp':
+                event.preventDefault();
+                this.previousSlide();
+                break;
+            case 'ArrowRight':
+            case 'ArrowDown':
+            case ' ': // Spacebar
+                event.preventDefault();
+                this.nextSlide();
+                break;
+            case 'Home':
+                event.preventDefault();
+                this.goToSlide(1);
+                break;
+            case 'End':
+                event.preventDefault();
+                this.goToSlide(this.totalSlides);
+                break;
+            default:
+                // Handle number keys (1-9) to jump to specific slides
+                if (event.key >= '1' && event.key <= '9') {
+                    const slideNumber = parseInt(event.key);
+                    if (slideNumber <= this.totalSlides) {
+                        event.preventDefault();
+                        this.goToSlide(slideNumber);
+                    }
+                }
+                break;
+        }
+    }
+    
+    previousSlide() {
+        if (this.currentSlide > 1) {
+            this.goToSlide(this.currentSlide - 1);
+        }
+    }
+    
+    nextSlide() {
+        if (this.currentSlide < this.totalSlides) {
+            this.goToSlide(this.currentSlide + 1);
+        }
+    }
+    
+    goToSlide(slideNumber) {
+        if (slideNumber < 1 || slideNumber > this.totalSlides || slideNumber === this.currentSlide) {
+            return;
+        }
+        
+        const previousSlideNumber = this.currentSlide;
+        this.currentSlide = slideNumber;
+        
+        this.showSlide(slideNumber, previousSlideNumber);
+        this.updateProgress();
+        this.updateSlideCounter();
+        this.updateNavigationButtons();
+        this.updateIndicators();
+    }
+    
+    showSlide(slideNumber, previousSlideNumber = null) {
+        // Remove active class from all slides
+        this.slides.forEach(slide => {
+            slide.classList.remove('active', 'prev');
+        });
+        
+        // Add appropriate classes
+        const currentSlideElement = document.querySelector(`[data-slide="${slideNumber}"]`);
+        currentSlideElement.classList.add('active');
+        
+        if (previousSlideNumber) {
+            const previousSlideElement = document.querySelector(`[data-slide="${previousSlideNumber}"]`);
+            if (previousSlideNumber < slideNumber) {
+                previousSlideElement.classList.add('prev');
+            }
+        }
+        
+        // Trigger any slide-specific animations or actions
+        this.onSlideChange(slideNumber);
+    }
+    
+    onSlideChange(slideNumber) {
+        // Add any slide-specific logic here
+        // For example, animations, data loading, etc.
+        
+        // Add a small delay for smooth transitions
+        setTimeout(() => {
+            // Focus management for accessibility
+            const activeSlide = document.querySelector(`[data-slide="${slideNumber}"]`);
+            if (activeSlide) {
+                activeSlide.focus();
+            }
+        }, 150);
+    }
+    
+    updateProgress() {
+        const progressPercent = (this.currentSlide / this.totalSlides) * 100;
+        this.progressFill.style.width = `${progressPercent}%`;
+    }
+    
+    updateSlideCounter() {
+        this.currentSlideSpan.textContent = this.currentSlide;
+        this.totalSlidesSpan.textContent = this.totalSlides;
+    }
+    
+    updateNavigationButtons() {
+        // Update previous button
+        this.prevBtn.disabled = this.currentSlide === 1;
+        
+        // Update next button
+        this.nextBtn.disabled = this.currentSlide === this.totalSlides;
+        
+        // Update button text for last slide
+        if (this.currentSlide === this.totalSlides) {
+            this.nextBtn.textContent = 'Finalizar';
+        } else {
+            this.nextBtn.textContent = 'Siguiente →';
+        }
+        
+        // Update button text for first slide
+        if (this.currentSlide === 1) {
+            this.prevBtn.textContent = 'Inicio';
+        } else {
+            this.prevBtn.textContent = '← Anterior';
+        }
+    }
+    
+    updateIndicators() {
+        this.indicators.forEach((indicator, index) => {
+            indicator.classList.toggle('active', index + 1 === this.currentSlide);
+        });
+    }
+    
+    // Public methods for external control
+    getCurrentSlide() {
+        return this.currentSlide;
+    }
+    
+    getTotalSlides() {
+        return this.totalSlides;
+    }
+    
+    // Method to programmatically navigate
+    navigateTo(slideNumber) {
+        this.goToSlide(slideNumber);
+    }
+    
+    // Method to reset presentation
+    reset() {
+        this.goToSlide(1);
+    }
+    
+    // Method to go to last slide
+    goToEnd() {
+        this.goToSlide(this.totalSlides);
+    }
+}
+
+// Additional utility functions
+class PresentationUtils {
+    static formatSlideTitle(title) {
+        return title.replace(/[^a-zA-Z0-9]/g, '-').toLowerCase();
+    }
+    
+    static getSlideProgress(current, total) {
+        return Math.round((current / total) * 100);
+    }
+    
+    static announceSlideChange(slideNumber, slideTitle) {
+        // For screen readers
+        const announcement = `Diapositiva ${slideNumber}: ${slideTitle}`;
+        this.announce(announcement);
+    }
+    
+    static announce(message) {
+        // Create or update live region for screen readers
+        let liveRegion = document.getElementById('presentation-live-region');
+        if (!liveRegion) {
+            liveRegion = document.createElement('div');
+            liveRegion.id = 'presentation-live-region';
+            liveRegion.className = 'sr-only';
+            liveRegion.setAttribute('aria-live', 'polite');
+            liveRegion.setAttribute('aria-atomic', 'true');
+            document.body.appendChild(liveRegion);
+        }
+        liveRegion.textContent = message;
+    }
+}
+
+// Keyboard shortcuts helper
+class KeyboardShortcuts {
+    static init(presentationController) {
+        // Add help dialog functionality
+        document.addEventListener('keydown', (e) => {
+            if (e.key === '?' || e.key === 'h') {
+                e.preventDefault();
+                KeyboardShortcuts.showHelp();
+            } else if (e.key === 'Escape') {
+                KeyboardShortcuts.hideHelp();
+            }
+        });
+    }
+    
+    static showHelp() {
+        let helpModal = document.getElementById('keyboard-help-modal');
+        if (!helpModal) {
+            helpModal = KeyboardShortcuts.createHelpModal();
+        }
+        helpModal.classList.remove('hidden');
+        helpModal.focus();
+    }
+    
+    static hideHelp() {
+        const helpModal = document.getElementById('keyboard-help-modal');
+        if (helpModal) {
+            helpModal.classList.add('hidden');
+        }
+    }
+    
+    static createHelpModal() {
+        const modal = document.createElement('div');
+        modal.id = 'keyboard-help-modal';
+        modal.className = 'modal hidden';
+        modal.setAttribute('tabindex', '-1');
+        modal.setAttribute('role', 'dialog');
+        modal.setAttribute('aria-labelledby', 'help-title');
+        
+        modal.innerHTML = `
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="help-title">Atajos de Teclado</h3>
+                    <button class="modal-close" onclick="KeyboardShortcuts.hideHelp()">×</button>
+                </div>
+                <div class="modal-body">
+                    <dl class="shortcuts-list">
+                        <dt>← / ↑</dt><dd>Diapositiva anterior</dd>
+                        <dt>→ / ↓ / Espacio</dt><dd>Siguiente diapositiva</dd>
+                        <dt>1-9</dt><dd>Ir a diapositiva específica</dd>
+                        <dt>Inicio</dt><dd>Primera diapositiva</dd>
+                        <dt>Fin</dt><dd>Última diapositiva</dd>
+                        <dt>? / h</dt><dd>Mostrar esta ayuda</dd>
+                        <dt>Esc</dt><dd>Cerrar ayuda</dd>
+                    </dl>
+                </div>
+            </div>
+        `;
+        
+        // Add modal styles
+        const style = document.createElement('style');
+        style.textContent = `
+            .modal {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.8);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 2000;
+            }
+            .modal.hidden {
+                display: none;
+            }
+            .modal-content {
+                background: var(--color-surface);
+                border-radius: var(--radius-lg);
+                max-width: 400px;
+                width: 90%;
+                max-height: 80vh;
+                overflow: auto;
+                border: 1px solid var(--color-card-border);
+            }
+            .modal-header {
+                padding: var(--space-16) var(--space-20);
+                border-bottom: 1px solid var(--color-card-border-inner);
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+            .modal-close {
+                background: none;
+                border: none;
+                font-size: var(--font-size-xl);
+                cursor: pointer;
+                color: var(--color-text-secondary);
+                padding: 0;
+                width: 24px;
+                height: 24px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            .modal-body {
+                padding: var(--space-20);
+            }
+            .shortcuts-list {
+                margin: 0;
+            }
+            .shortcuts-list dt {
+                font-weight: var(--font-weight-medium);
+                color: var(--color-primary);
+                margin-top: var(--space-12);
+                font-family: var(--font-family-mono);
+                font-size: var(--font-size-sm);
+            }
+            .shortcuts-list dt:first-child {
+                margin-top: 0;
+            }
+            .shortcuts-list dd {
+                margin: var(--space-4) 0 0 var(--space-16);
+                color: var(--color-text-secondary);
+                font-size: var(--font-size-sm);
+            }
+        `;
+        document.head.appendChild(style);
+        document.body.appendChild(modal);
+        
+        return modal;
+    }
+}
+
+// Performance optimization
+class PerformanceOptimizer {
+    static init() {
+        // Preload next slide images/content
+        this.preloadNextSlide();
+        
+        // Lazy load non-critical content
+        this.setupLazyLoading();
+    }
+    
+    static preloadNextSlide() {
+        // Implementation for preloading next slide content
+        // This could include prefetching images, data, etc.
+    }
+    
+    static setupLazyLoading() {
+        // Setup intersection observer for lazy loading
+        if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        // Load content when slide becomes visible
+                        this.loadSlideContent(entry.target);
+                    }
+                });
+            });
+            
+            document.querySelectorAll('.slide').forEach(slide => {
+                observer.observe(slide);
+            });
+        }
+    }
+    
+    static loadSlideContent(slide) {
+        // Load any deferred content for the slide
+        slide.classList.add('loaded');
+    }
+}
+
+// Initialize the presentation when DOM is ready
+document.addEventListener('DOMContentLoaded', () => {
+    // Initialize presentation controller
+    const presentation = new PresentationController();
+    
+    // Initialize keyboard shortcuts
+    KeyboardShortcuts.init(presentation);
+    
+    // Initialize performance optimizations
+    PerformanceOptimizer.init();
+    
+    // Make presentation controller available globally for debugging
+    window.presentationController = presentation;
+    
+    // Add custom event for slide changes
+    document.addEventListener('slideChanged', (e) => {
+        console.log(`Slide changed to: ${e.detail.slideNumber}`);
+    });
+    
+    // Announce the presentation start for screen readers
+    PresentationUtils.announce('Presentación de Raisin Bank iniciada. Use las flechas del teclado para navegar.');
+});
+
+// Export for module usage (if needed)
+if (typeof module !== 'undefined' && module.exports) {
+    module.exports = {
+        PresentationController,
+        PresentationUtils,
+        KeyboardShortcuts,
+        PerformanceOptimizer
+    };
+}
+    </script>
+</body>
+</html>
